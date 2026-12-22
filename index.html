@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#ffffff"><meta name="description" content="나만의 데이터 용어 사전"><title>BI Lexicon | 개인 용어 사전</title><style>
+:root{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR",sans-serif;color:#171717;background:#fff;font-size:16px;line-height:1.55;--muted:#707070;--line:#e7e7e7}*{box-sizing:border-box}body{margin:0}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #575757;outline-offset:3px}button:disabled{opacity:.5;cursor:default}main{max-width:940px;margin:auto;padding:72px 32px 90px}header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:40px}h1{font-size:clamp(32px,5vw,48px);letter-spacing:-2.3px;line-height:1.1;margin:0;font-weight:760}h1 span{font-weight:400}header p{font-size:15px;color:var(--muted);margin:8px 0 0}.primary,.secondary,.danger{border:1px solid #171717;border-radius:7px;padding:11px 17px;white-space:nowrap;font-size:14px;font-weight:650;background:#171717;color:#fff}.secondary{border-color:#d8d8d8;color:#171717;background:#fff}.danger{background:#902d2d;border-color:#902d2d}.primary:hover{background:#383838}.secondary:hover,.quiet:hover{background:#f5f5f5}.quiet{border:0;background:transparent;padding:7px 10px;color:#555;font-size:14px;border-radius:6px;white-space:nowrap}.search{display:flex;align-items:center;border:1px solid #d9d9d9;border-radius:9px;gap:12px;padding:0 16px;color:#777}.search:focus-within{border-color:#444}.search input{width:100%;border:0;outline:none;padding:15px 0;background:transparent;min-width:0;font-size:16px}.search input:focus-visible{outline:none}.filter-row{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin:20px 0 13px}nav{display:flex;flex-wrap:wrap;gap:6px}nav button{font-size:14px;padding:6px 12px;border:1px solid #e5e5e5;border-radius:6px;background:white;color:#555;white-space:nowrap}nav button.active{background:#171717;border-color:#171717;color:#fff}#manage{margin-top:0;text-decoration:underline;text-underline-offset:3px;padding-right:0}.entry{border-top:1px solid var(--line);padding:26px 0 28px}.entry:last-child{border-bottom:1px solid var(--line)}.entry-top{display:flex;justify-content:space-between;gap:14px;align-items:flex-start}.entry .category{font-size:13px;color:#696969;display:block;margin-bottom:7px}.entry h2{font-size:24px;line-height:1.3;letter-spacing:-.65px;margin:0;overflow-wrap:anywhere;font-weight:700}.english{font-size:14px;color:var(--muted);margin:6px 0 0;overflow-wrap:anywhere}.description{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.75;margin:13px 0 0;color:#282828}.entry-actions{display:flex;align-items:center;gap:1px;flex-shrink:0}.entry-actions .quiet{font-size:13px}.empty{border-top:1px solid var(--line);padding:60px 0;text-align:center;color:var(--muted)}dialog{width:min(530px,calc(100% - 28px));max-height:90dvh;padding:26px;border:1px solid #ddd;border-radius:13px;color:#171717;background:#fff;overflow:auto}dialog::backdrop{background:#0005}dialog h2{margin:0;font-size:23px;letter-spacing:-.5px}dialog p{line-height:1.65}.dialog-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:22px}.close{font-size:26px;line-height:1;padding:3px 8px}#editForm{display:grid;gap:16px}#editForm .dialog-head{margin-bottom:0}label{display:grid;gap:7px;font-size:14px;font-weight:600}label input,label select,label textarea,#catForm input,.cat-name{width:100%;border:1px solid #d9d9d9;border-radius:7px;padding:11px;font-size:16px;background:white;font-weight:400}textarea{resize:vertical;min-height:120px}select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg width='16' height='16' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6' stroke='%23555' stroke-width='2' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:36px!important}.dialog-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:8px}#catForm{display:flex;gap:8px;margin:0 0 14px}#catForm input{min-width:0}.cat-row{display:flex;align-items:center;gap:8px;padding:11px 0;border-bottom:1px solid var(--line)}.cat-row .cat-name{min-width:0;flex:1;font-size:14px;padding:8px}.cat-row .quiet{font-size:13px;padding:8px 7px}.note{font-size:13px;color:var(--muted);margin-bottom:0}#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#171717;color:#fff;padding:12px 18px;border-radius:7px;max-width:90%;font-size:14px;display:none;z-index:2}#toast.show{display:block}@media(max-width:600px){main{padding:35px 20px 52px}header{margin-bottom:26px;gap:10px}h1{letter-spacing:-1.6px;font-size:34px}header p{font-size:14px}.primary,.secondary,.danger{padding:10px 13px}.filter-row{flex-wrap:wrap;margin-top:14px;gap:9px}nav{width:100%}#manage{margin-left:auto}.entry{padding:23px 0}.entry h2{font-size:22px}.entry-actions .quiet{padding:5px 6px}.description{font-size:16px}dialog{padding:20px}.cat-row{gap:3px}}
+
+.sort-row{display:flex;align-items:center;justify-content:flex-end;gap:9px;margin:8px 0 15px}.sort-row label{display:block;font-size:13px;color:var(--muted);font-weight:400}.sort-row select{font-size:14px;border:1px solid #e5e5e5;border-radius:6px;padding:7px 10px;background-color:#fff}.name-hint{margin:0;color:var(--muted);font-size:14px}.name-error{margin:0;color:#902d2d;font-size:14px}
+
+.backup-row{display:flex;justify-content:flex-end;gap:5px;margin-top:16px}.backup-row .quiet{color:#666}
+
+</style></head>
+<body>
+<main>
+<header><div><h1>BI Lexicon<span>.</span></h1><p>개인 용어 사전</p></div><button class="primary" id="add">＋ 용어 추가</button></header>
+<section class="search-row" aria-label="검색"><div class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input type="search" id="search" placeholder="용어를 검색하세요" aria-label="용어 검색" autocomplete="off"></div></section>
+<section class="filter-row"><nav id="categories" aria-label="카테고리"></nav><button id="manage" class="quiet">카테고리 관리</button></section>
+<div class="sort-row"><label for="sort">정렬</label><select id="sort" aria-label="용어 정렬"><option value="en">영문 알파벳순</option><option value="ko">한국어 가나다순</option></select></div>
+<section id="list" aria-label="용어 목록" aria-live="polite"></section>
+<footer class="backup-row"><button class="quiet" id="exportBackup">용어 백업</button><button class="quiet" id="importBackup">백업 복원</button><input type="file" id="backupFile" accept=".json,application/json" hidden></footer>
+</main>
+<dialog id="editor" aria-labelledby="editorTitle"><form id="editForm"><div class="dialog-head"><h2 id="editorTitle"></h2><button type="button" class="quiet close" data-close="editor" aria-label="닫기">×</button></div><p class="name-hint">영문명과 한국어명 중 하나 이상을 입력해 주세요.</p><label>영문명<input name="en" maxlength="250" placeholder="예: KPI · Key Performance Indicator"></label><label>한국어명<input name="ko" maxlength="150" placeholder="예: 핵심성과지표"></label><p id="nameError" class="name-error" role="alert" hidden>영문명 또는 한국어명을 입력해 주세요.</p><label>카테고리<select name="cat"></select></label><label>설명<textarea name="definition" required rows="7" placeholder="용어의 뜻이나 공부한 내용을 자유롭게 작성하세요."></textarea></label><div class="dialog-actions"><button type="button" class="secondary" data-close="editor">취소</button><button class="primary" type="submit">저장</button></div></form></dialog>
+<dialog id="categoryDialog" aria-labelledby="catTitle"><div class="dialog-head"><h2 id="catTitle">카테고리 관리</h2><button class="quiet close" data-close="categoryDialog" aria-label="닫기">×</button></div><form id="catForm"><input name="category" aria-label="새 카테고리 이름" required maxlength="50" placeholder="새 카테고리"><button class="primary" type="submit">추가</button></form><div id="categoryList"></div><p class="note">카테고리를 삭제하면 해당 용어는 미분류로 이동합니다.</p></dialog>
+<dialog id="confirmDialog" aria-labelledby="confirmTitle"><h2 id="confirmTitle">삭제하시겠습니까?</h2><p id="confirmText"></p><div class="dialog-actions"><button class="secondary" data-close="confirmDialog">취소</button><button class="danger" id="confirmDelete">삭제</button></div></dialog>
+<div id="toast" role="status"></div>
+<script>
+window.TERMS=[
+  {
+    "id": "23",
+    "cat": "BI·비즈니스",
+    "name": "핵심성과지표",
+    "en": "KPI · Key Performance Indicator",
+    "definition": "사업 목표를 얼마나 달성하는지 추적하는 핵심 지표.",
+    "example": "신규 가입보다 유료 전환 개선이 목표라면 결제 전환율을 KPI로 선정한다.",
+    "related": [
+      "24",
+      "25",
+      "28",
+      "29"
+    ]
+  },
+  {
+    "id": "1",
+    "cat": "데이터 분석",
+    "name": "탐색적 데이터 분석",
+    "en": "EDA · Exploratory Data Analysis",
+    "definition": "데이터의 분포, 패턴, 이상치와 변수 관계를 먼저 살펴보는 과정.",
+    "example": "월별 매출 그래프를 통해 계절성과 급락 시점을 찾는다.",
+    "related": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ]
+  },
+  {
+    "id": "134",
+    "cat": "IT·데이터 인프라",
+    "name": "API",
+    "en": "Application Programming Interface",
+    "definition": "프로그램끼리 정해진 방식으로 기능이나 데이터를 요청하는 인터페이스.",
+    "example": "카카오 장소 검색 API에서 장소 데이터를 받아온다.",
+    "related": [
+      "135",
+      "136",
+      "137",
+      "139"
+    ]
+  },
+  {
+    "id": "68",
+    "cat": "SQL·데이터베이스",
+    "name": "SQL",
+    "en": "Structured Query Language",
+    "definition": "관계형 데이터베이스에서 데이터를 정의하고 조회·조작하는 언어.",
+    "example": "SELECT 쿼리로 월별 판매액을 추출한다.",
+    "related": [
+      "67",
+      "69",
+      "70",
+      "71"
+    ]
+  },
+  {
+    "id": "91",
+    "cat": "AI",
+    "name": "대규모 언어 모델",
+    "en": "LLM · Large Language Model",
+    "definition": "대규모 텍스트를 학습해 언어를 처리하고 생성하는 모델.",
+    "example": "자연어 질문을 SQL 초안으로 변환한다.",
+    "related": [
+      "90",
+      "92",
+      "93",
+      "94"
+    ]
+  }
+];
+
+</script><script>
+'use strict';
+const $=s=>document.querySelector(s);
+const KEY='bi-lexicon-v2', OLD_KEY='bi-lexicon-v1', UNCATEGORIZED='미분류';
+const seed=TERMS.map(normalize);
+function languageFields(t){
+ if(typeof t.ko==='string')return {...t,ko:t.ko,en:String(t.en||'')};
+ const original=String(t.name||'').trim(),en=String(t.en||'').trim();
+ if(/[가-힣ㄱ-ㅎㅏ-ㅣ]/.test(original))return {...t,ko:original,en};
+ return {...t,ko:'',en:original&&en&&!en.toLowerCase().startsWith(original.toLowerCase())?original+' · '+en:(en||original)};
+}
+function normalize(t){return languageFields({id:String(t.id),name:String(t.name||''),en:String(t.en||''),cat:String(t.cat||UNCATEGORIZED),definition:String(t.definition||'')+(t.example?'\n\n예시: '+t.example:'')})}
+function migrate(old){
+ const edits=old?.edits&&typeof old.edits==='object'?Object.values(old.edits):[];
+ const custom=Array.isArray(old?.custom)?old.custom:[];
+ const map=new Map(seed.map(t=>[t.id,t]));
+ for(const item of [...edits,...custom])if(item&&item.id&&item.name)map.set(String(item.id),normalize(item));
+ const terms=[...map.values()];
+ return {terms,categories:[...new Set(seed.map(t=>t.cat).concat(terms.map(t=>t.cat)))].filter(c=>c!==UNCATEGORIZED&&c!=='전체')};
+}
+function readState(){try{let existing=JSON.parse(localStorage.getItem(KEY));if(existing&&Array.isArray(existing.terms)&&Array.isArray(existing.categories))return {...existing,terms:existing.terms.map(languageFields)};return migrate(JSON.parse(localStorage.getItem(OLD_KEY)))}catch{return migrate(null)}}
+let state=readState(),category='전체',q='',sort='en',editing=null,deleteAction=null;
+function store(next){try{localStorage.setItem(KEY,JSON.stringify(next));state=next;return true}catch{alert('저장할 수 없습니다. 브라우저의 저장 공간을 확인해 주세요.');return false}}
+let timer;function toast(text){$('#toast').textContent=text;$('#toast').classList.add('show');clearTimeout(timer);timer=setTimeout(()=>$('#toast').classList.remove('show'),2000)}
+function esc(t){return String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function matches(t,query){let hay=[t.ko,t.en,t.definition,t.cat,t.name].join(' ').toLocaleLowerCase();return query.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean).every(w=>hay.includes(w))}
+function renderCategories(){let cats=['전체',...state.categories];if(state.terms.some(t=>t.cat===UNCATEGORIZED))cats.push(UNCATEGORIZED);if(!cats.includes(category))category='전체';$('#categories').innerHTML=cats.map(c=>'<button type="button" class="'+(c===category?'active':'')+'" aria-pressed="'+(c===category)+'" data-filter="'+esc(c)+'">'+esc(c)+'</button>').join('')}
+function sortedTerms(terms,mode){const other=mode==='en'?'ko':'en';return [...terms].sort((a,b)=>{const x=(a[mode]||'').trim(),y=(b[mode]||'').trim();if(!x&&!y)return (a[other]||'').localeCompare(b[other]||'',other==='ko'?'ko':'en',{sensitivity:'base',numeric:true});if(!x)return 1;if(!y)return -1;return x.localeCompare(y,mode==='ko'?'ko':'en',{sensitivity:'base',numeric:true})})}
+function primaryName(t){return (sort==='en'?t.en||t.ko:t.ko||t.en)||''}
+function secondaryName(t){return t.en&&t.ko?(sort==='en'?t.ko:t.en):''}
+function renderList(){const terms=sortedTerms(state.terms.filter(t=>(category==='전체'||category===t.cat)&&matches(t,q)),sort);$('#list').innerHTML=terms.length?terms.map(t=>'<article class="entry"><div class="entry-top"><div><span class="category">'+esc(t.cat)+'</span><h2>'+esc(primaryName(t))+'</h2>'+(secondaryName(t)?'<p class="english">'+esc(secondaryName(t))+'</p>':'')+'</div><div class="entry-actions"><button class="quiet" data-edit="'+esc(t.id)+'" aria-label="'+esc(primaryName(t))+' 수정">수정</button><button class="quiet" data-delete="'+esc(t.id)+'" aria-label="'+esc(primaryName(t))+' 삭제">삭제</button></div></div><p class="description">'+esc(t.definition)+'</p></article>').join(''):'<div class="empty">'+(q?'검색 결과가 없습니다.':'등록된 용어가 없습니다.')+'</div>'}
+function render(){renderCategories();renderList()}
+function openEditor(id){const t=state.terms.find(t=>t.id===id);editing=t?.id||null;const form=$('#editForm');$('#editorTitle').textContent=t?'용어 수정':'용어 추가';form.elements.ko.value=t?.ko||'';$('#nameError').hidden=true;form.elements.en.value=t?.en||'';form.elements.definition.value=t?.definition||'';let cats=[UNCATEGORIZED,...state.categories];form.elements.cat.innerHTML=cats.map(c=>'<option value="'+esc(c)+'">'+esc(c)+'</option>').join('');form.elements.cat.value=t?.cat||(category==='전체'?UNCATEGORIZED:category);$('#editor').showModal();form.elements.en.focus()}
+function saveTerm(e){e.preventDefault();const f=new FormData(e.target),ko=f.get('ko').trim(),en=f.get('en').trim(),definition=f.get('definition').trim();if(!ko&&!en){$('#nameError').hidden=false;e.target.elements.en.focus();return}if(!definition)return;let t={id:editing||'custom-'+(crypto.randomUUID?.()||Date.now()+'-'+Math.random()),ko,en,cat:f.get('cat'),definition};let terms=editing?state.terms.map(x=>x.id===editing?t:x):[...state.terms,t];if(!store({...state,terms}))return;$('#editor').close();category='전체';q='';$('#search').value='';render();toast('저장되었습니다.')}
+function renderCatEditor(){$('#categoryList').innerHTML=state.categories.map((c,i)=>'<div class="cat-row"><input class="cat-name" data-cat-name="'+i+'" value="'+esc(c)+'" maxlength="50" aria-label="'+esc(c)+' 이름"><button class="quiet" data-rename="'+i+'">수정</button><button class="quiet" data-remove-cat="'+i+'">삭제</button></div>').join('')}
+function validCat(c,ignore){return c&&c!=='전체'&&c!==UNCATEGORIZED&&!state.categories.some((x,i)=>x===c&&i!==ignore)}
+function addCat(e){e.preventDefault();const value=e.target.elements.category.value.trim();if(!validCat(value)){alert('중복되지 않는 카테고리 이름을 입력해 주세요.');return}if(store({...state,categories:[...state.categories,value]})){e.target.reset();renderCatEditor();render();toast('카테고리가 추가되었습니다.')}}
+function renameCategory(i){const old=state.categories[i],next=$('[data-cat-name="'+i+'"]').value.trim();if(old===next)return;if(!validCat(next,i)){alert('중복되지 않는 카테고리 이름을 입력해 주세요.');return}if(store({categories:state.categories.map((c,j)=>j===i?next:c),terms:state.terms.map(t=>t.cat===old?{...t,cat:next}:t)})){if(category===old)category=next;renderCatEditor();render();toast('수정되었습니다.')}}
+function askDelete(message,action){$('#confirmText').textContent=message;deleteAction=action;$('#confirmDialog').showModal()}
+function deleteTerm(id){const t=state.terms.find(x=>x.id===id);if(!t)return;askDelete('“'+primaryName(t)+'” 용어를 삭제합니다.',()=>{if(store({...state,terms:state.terms.filter(t=>t.id!==id)})){render();toast('삭제되었습니다.')}})}
+function deleteCategory(i){const c=state.categories[i];if(!c)return;askDelete('“'+c+'” 카테고리를 삭제합니다. 용어는 삭제되지 않습니다.',()=>{if(store({categories:state.categories.filter(x=>x!==c),terms:state.terms.map(t=>t.cat===c?{...t,cat:UNCATEGORIZED}:t)})){if(category===c)category='전체';renderCatEditor();render();toast('삭제되었습니다.')}})}
+$('#add').addEventListener('click',()=>openEditor());
+$('#manage').addEventListener('click',()=>{renderCatEditor();$('#categoryDialog').showModal()});
+$('#search').addEventListener('input',e=>{q=e.target.value;renderList()});
+$('#editForm').addEventListener('submit',saveTerm);
+$('#editForm').addEventListener('input',e=>{if(e.target.name==='en'||e.target.name==='ko')$('#nameError').hidden=true});
+$('#sort').addEventListener('change',e=>{sort=e.target.value;renderList()});
+$('#catForm').addEventListener('submit',addCat);
+$('#confirmDelete').addEventListener('click',()=>{const act=deleteAction;deleteAction=null;$('#confirmDialog').close();act?.()});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.close)$('#'+d.close).close();else if(d.filter!==undefined){category=d.filter;render()}else if(d.edit)openEditor(d.edit);else if(d.delete)deleteTerm(d.delete);else if(d.rename!==undefined)renameCategory(Number(d.rename));else if(d.removeCat!==undefined)deleteCategory(Number(d.removeCat))});
+render();
+
+function backupPayload(){return {format:'bi-lexicon-backup',version:1,data:state}}
+function parseBackup(data){
+ if(!data||data.format!=='bi-lexicon-backup'||data.version!==1||!data.data||!Array.isArray(data.data.terms)||!Array.isArray(data.data.categories))throw Error('잘못된 백업 파일입니다.');
+ const categories=data.data.categories;
+ if(categories.some(c=>typeof c!=='string'||!c.trim()||c==='전체'||c===UNCATEGORIZED)||new Set(categories).size!==categories.length)throw Error('카테고리 형식이 올바르지 않습니다.');
+ const ids=new Set();
+ const terms=data.data.terms.map(t=>{
+  if(!t||typeof t.id!=='string'||!t.id||ids.has(t.id)||typeof t.ko!=='string'||typeof t.en!=='string'||!t.ko.trim()&&!t.en.trim()||typeof t.definition!=='string'||typeof t.cat!=='string'||(t.cat!==UNCATEGORIZED&&!categories.includes(t.cat)))throw Error('용어 형식이 올바르지 않습니다.');
+  ids.add(t.id);
+  return {id:t.id,ko:t.ko,en:t.en,definition:t.definition,cat:t.cat};
+ });
+ return {terms,categories:[...categories]};
+}
+$('#exportBackup').addEventListener('click',()=>{
+ const url=URL.createObjectURL(new Blob([JSON.stringify(backupPayload(),null,2)],{type:'application/json'}));
+ const a=document.createElement('a');a.href=url;a.download='BI-Lexicon-backup.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+ toast('백업 파일을 저장했습니다.');
+});
+$('#importBackup').addEventListener('click',()=>$('#backupFile').click());
+$('#backupFile').addEventListener('change',async e=>{
+ const file=e.target.files[0];e.target.value='';if(!file)return;
+ try{
+ const next=parseBackup(JSON.parse(await file.text()));
+ if(!confirm('현재 용어 및 카테고리를 백업 파일에 있는 '+next.terms.length+'개 용어와 '+next.categories.length+'개 카테고리로 교체하시겠습니까?'))return;
+ if(store(next)){q='';category='전체';$('#search').value='';render();toast('백업을 복원했습니다.')}
+ }catch(err){alert('백업 복원 실패: '+(err.message||'파일을 확인해 주세요.'))}
+});
+
+</script>
+</body></html>
