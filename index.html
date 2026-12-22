@@ -7,11 +7,14 @@
 
 .backup-row{display:flex;justify-content:flex-end;gap:5px;margin-top:16px}.backup-row .quiet{color:#666}
 
+.auth-panel{max-width:430px;padding:60px 26px;margin:auto}.auth-panel p{color:var(--muted);margin:8px 0 24px}.auth-panel form{display:grid;gap:16px}.auth-panel h1{font-size:38px}.account-row{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted);margin:-15px 0 15px;gap:8px}#authMessage{white-space:pre-wrap;color:#525252;font-size:14px}#authPanel[hidden],#appMain[hidden]{display:none}button:disabled{opacity:.5;cursor:wait}
+
 </style></head>
 <body>
-<main>
+<section id="authPanel" class="auth-panel"><h1>BI Lexicon<span>.</span></h1><p>개인 용어 사전</p><form id="authForm"><label>이메일<input type="email" name="email" disabled autocomplete="email" required></label><label>비밀번호<input type="password" name="password" disabled autocomplete="current-password" minlength="6" required></label><div class="dialog-actions"><button type="button" id="signup" disabled class="secondary">회원가입</button><button class="primary" disabled type="submit">로그인</button></div></form><p id="authMessage" role="status"></p></section>
+<main id="appMain" hidden>
 <header><div><h1>BI Lexicon<span>.</span></h1><p>개인 용어 사전</p></div><button class="primary" id="add">＋ 용어 추가</button></header>
-<section class="search-row" aria-label="검색"><div class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input type="search" id="search" placeholder="용어를 검색하세요" aria-label="용어 검색" autocomplete="off"></div></section>
+<div class="account-row"><span id="syncStatus" role="status">서버 연결 중</span><div><button id="refreshCloud" class="quiet">새로고침</button><button id="logout" class="quiet">로그아웃</button></div></div><section class="search-row" aria-label="검색"><div class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input type="search" id="search" placeholder="용어를 검색하세요" aria-label="용어 검색" autocomplete="off"></div></section>
 <section class="filter-row"><nav id="categories" aria-label="카테고리"></nav><button id="manage" class="quiet">카테고리 관리</button></section>
 <div class="sort-row"><label for="sort">정렬</label><select id="sort" aria-label="용어 정렬"><option value="en">영문 알파벳순</option><option value="ko">한국어 가나다순</option></select></div>
 <section id="list" aria-label="용어 목록" aria-live="polite"></section>
@@ -21,7 +24,7 @@
 <dialog id="categoryDialog" aria-labelledby="catTitle"><div class="dialog-head"><h2 id="catTitle">카테고리 관리</h2><button class="quiet close" data-close="categoryDialog" aria-label="닫기">×</button></div><form id="catForm"><input name="category" aria-label="새 카테고리 이름" required maxlength="50" placeholder="새 카테고리"><button class="primary" type="submit">추가</button></form><div id="categoryList"></div><p class="note">카테고리를 삭제하면 해당 용어는 미분류로 이동합니다.</p></dialog>
 <dialog id="confirmDialog" aria-labelledby="confirmTitle"><h2 id="confirmTitle">삭제하시겠습니까?</h2><p id="confirmText"></p><div class="dialog-actions"><button class="secondary" data-close="confirmDialog">취소</button><button class="danger" id="confirmDelete">삭제</button></div></dialog>
 <div id="toast" role="status"></div>
-<script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
 window.TERMS=[
   {
     "id": "23",
@@ -116,8 +119,73 @@ function migrate(old){
  return {terms,categories:[...new Set(seed.map(t=>t.cat).concat(terms.map(t=>t.cat)))].filter(c=>c!==UNCATEGORIZED&&c!=='전체')};
 }
 function readState(){try{let existing=JSON.parse(localStorage.getItem(KEY));if(existing&&Array.isArray(existing.terms)&&Array.isArray(existing.categories))return {...existing,terms:existing.terms.map(languageFields)};return migrate(JSON.parse(localStorage.getItem(OLD_KEY)))}catch{return migrate(null)}}
-let state=readState(),category='전체',q='',sort='en',editing=null,deleteAction=null;
-function store(next){try{localStorage.setItem(KEY,JSON.stringify(next));state=next;return true}catch{alert('저장할 수 없습니다. 브라우저의 저장 공간을 확인해 주세요.');return false}}
+const localBeforeLogin=readState();
+let state=migrate(null),category='전체',q='',sort='en',editing=null,deleteAction=null;
+const SUPABASE_URL='https://zospuvnzbscvtwbczaum.supabase.co';
+const SUPABASE_KEY='sb_publishable_Thmi2CScvqJApd7-dNMGrg_E71mENOf';
+let client=null,user=null,revision=null,busy=false,initialized=false;
+function setSync(message){$('#syncStatus').textContent=message}
+function lock(value){busy=value;document.querySelectorAll('#appMain button, #appMain select, dialog button, dialog input, dialog textarea, dialog select').forEach(e=>e.disabled=value)}
+async function store(next){
+ if(!user||!initialized||busy){alert('서버 연결 상태를 확인해 주세요.');return false}
+ lock(true);setSync('저장 중…');
+ try{
+  const response=await client.from('lexicon_data').update({data:next,revision:revision+1}).eq('user_id',user.id).eq('revision',revision).select('revision').maybeSingle();
+  if(response.error)throw response.error;
+  if(!response.data){await loadRemote(false);alert('다른 기기에서 내용이 변경되었습니다. 최신 데이터를 불러왔습니다. 다시 확인한 뒤 저장해 주세요.');return false}
+  revision=response.data.revision;state=next;setSync('서버 저장 완료');return true;
+ }catch(err){setSync('저장 실패');alert('서버 저장 실패: '+(err.message||'연결 상태를 확인해 주세요.'));return false}
+ finally{lock(false)}
+}
+async function loadRemote(first){
+ const response=await client.from('lexicon_data').select('data,revision').eq('user_id',user.id).maybeSingle();
+ if(response.error)throw response.error;
+ if(response.data){state=parseBackup({format:'bi-lexicon-backup',version:1,data:response.data.data});revision=response.data.revision;}
+ else{
+  if(!first)throw Error('서버 데이터가 없습니다.');
+  let next=migrate(null);
+  if(JSON.stringify(localBeforeLogin)!==JSON.stringify(next)&&confirm('현재 브라우저의 기존 용어와 카테고리를 이 계정의 서버에 가져올까요?'))next=localBeforeLogin;
+  const created=await client.from('lexicon_data').insert({user_id:user.id,data:next,revision:0}).select('revision').single();
+  if(created.error){if(created.error.code==='23505')return loadRemote(false);throw created.error}
+  state=next;revision=0;
+ }
+ initialized=true;render();setSync('서버 동기화 완료');
+}
+async function showAccount(session){
+ if(!session){user=null;initialized=false;revision=null;state=migrate(null);document.querySelectorAll('dialog[open]').forEach(d=>d.close());$('#appMain').hidden=true;$('#authPanel').hidden=false;return}
+ user=session.user;$('#authMessage').textContent='서버 데이터 불러오는 중…';
+ try{await loadRemote(true);$('#authPanel').hidden=true;$('#appMain').hidden=false;$('#authMessage').textContent='';}
+ catch(err){initialized=false;$('#appMain').hidden=true;$('#authPanel').hidden=false;$('#authMessage').textContent='데이터베이스 연결 실패: '+(err.message||'SQL 실행 여부를 확인해 주세요.');}
+}
+async function authAction(signup){
+ const form=$('#authForm');if(!client||!form.reportValidity())return;
+ const email=form.elements.email.value.trim(),password=form.elements.password.value;
+ $('#authMessage').textContent='처리 중…';
+ form.querySelectorAll('button').forEach(b=>b.disabled=true);
+ try{
+  const result=signup?await client.auth.signUp({email,password,options:{emailRedirectTo:location.origin+location.pathname}}):await client.auth.signInWithPassword({email,password});
+  if(result.error)throw result.error;
+  if(result.data.session){form.elements.password.value='';await showAccount(result.data.session)}
+  else{$('#authMessage').textContent='가입 확인 이메일을 확인한 다음 이 전자사전 주소로 돌아와 로그인해 주세요.';}
+ }catch(err){$('#authMessage').textContent=err.message||'로그인 실패';}
+ finally{form.querySelectorAll('button').forEach(b=>b.disabled=false)}
+}
+async function refreshRemote(){if(!user||busy||document.querySelector('dialog[open]'))return;lock(true);try{await loadRemote(false)}catch(e){setSync('동기화 실패 · 새로고침 필요')}finally{lock(false)}}
+async function init(){
+ $('#authForm').addEventListener('submit',e=>{e.preventDefault();authAction(false)});
+ if(!window.supabase){$('#authMessage').textContent='연결 라이브러리를 불러오지 못했습니다. 인터넷 연결 후 새로고침해 주세요.';return}
+ client=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+ $('#authForm').querySelectorAll('input,button').forEach(el=>el.disabled=false);
+ $('#signup').addEventListener('click',()=>authAction(true));
+ $('#logout').addEventListener('click',async()=>{if(busy)return;const r=await client.auth.signOut();if(r.error){alert(r.error.message);return}await showAccount(null)});
+ $('#refreshCloud').addEventListener('click',refreshRemote);
+ window.addEventListener('focus',refreshRemote);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshRemote()});
+ setInterval(()=>{if(!document.hidden)refreshRemote()},15000);
+ client.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT'){showAccount(null)}else if(event==='SIGNED_IN'&&user&&session?.user.id!==user.id){setTimeout(()=>showAccount(session),0)}});
+ const {data,error}=await client.auth.getSession();if(error){$('#authMessage').textContent=error.message;return}await showAccount(data.session);
+}
+
 let timer;function toast(text){$('#toast').textContent=text;$('#toast').classList.add('show');clearTimeout(timer);timer=setTimeout(()=>$('#toast').classList.remove('show'),2000)}
 function esc(t){return String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function matches(t,query){let hay=[t.ko,t.en,t.definition,t.cat,t.name].join(' ').toLocaleLowerCase();return query.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean).every(w=>hay.includes(w))}
@@ -128,14 +196,14 @@ function secondaryName(t){return t.en&&t.ko?(sort==='en'?t.ko:t.en):''}
 function renderList(){const terms=sortedTerms(state.terms.filter(t=>(category==='전체'||category===t.cat)&&matches(t,q)),sort);$('#list').innerHTML=terms.length?terms.map(t=>'<article class="entry"><div class="entry-top"><div><span class="category">'+esc(t.cat)+'</span><h2>'+esc(primaryName(t))+'</h2>'+(secondaryName(t)?'<p class="english">'+esc(secondaryName(t))+'</p>':'')+'</div><div class="entry-actions"><button class="quiet" data-edit="'+esc(t.id)+'" aria-label="'+esc(primaryName(t))+' 수정">수정</button><button class="quiet" data-delete="'+esc(t.id)+'" aria-label="'+esc(primaryName(t))+' 삭제">삭제</button></div></div><p class="description">'+esc(t.definition)+'</p></article>').join(''):'<div class="empty">'+(q?'검색 결과가 없습니다.':'등록된 용어가 없습니다.')+'</div>'}
 function render(){renderCategories();renderList()}
 function openEditor(id){const t=state.terms.find(t=>t.id===id);editing=t?.id||null;const form=$('#editForm');$('#editorTitle').textContent=t?'용어 수정':'용어 추가';form.elements.ko.value=t?.ko||'';$('#nameError').hidden=true;form.elements.en.value=t?.en||'';form.elements.definition.value=t?.definition||'';let cats=[UNCATEGORIZED,...state.categories];form.elements.cat.innerHTML=cats.map(c=>'<option value="'+esc(c)+'">'+esc(c)+'</option>').join('');form.elements.cat.value=t?.cat||(category==='전체'?UNCATEGORIZED:category);$('#editor').showModal();form.elements.en.focus()}
-function saveTerm(e){e.preventDefault();const f=new FormData(e.target),ko=f.get('ko').trim(),en=f.get('en').trim(),definition=f.get('definition').trim();if(!ko&&!en){$('#nameError').hidden=false;e.target.elements.en.focus();return}if(!definition)return;let t={id:editing||'custom-'+(crypto.randomUUID?.()||Date.now()+'-'+Math.random()),ko,en,cat:f.get('cat'),definition};let terms=editing?state.terms.map(x=>x.id===editing?t:x):[...state.terms,t];if(!store({...state,terms}))return;$('#editor').close();category='전체';q='';$('#search').value='';render();toast('저장되었습니다.')}
+async function saveTerm(e){e.preventDefault();const f=new FormData(e.target),ko=f.get('ko').trim(),en=f.get('en').trim(),definition=f.get('definition').trim();if(!ko&&!en){$('#nameError').hidden=false;e.target.elements.en.focus();return}if(!definition)return;let t={id:editing||'custom-'+(crypto.randomUUID?.()||Date.now()+'-'+Math.random()),ko,en,cat:f.get('cat'),definition};let terms=editing?state.terms.map(x=>x.id===editing?t:x):[...state.terms,t];if(!await store({...state,terms}))return;$('#editor').close();category='전체';q='';$('#search').value='';render();toast('저장되었습니다.')}
 function renderCatEditor(){$('#categoryList').innerHTML=state.categories.map((c,i)=>'<div class="cat-row"><input class="cat-name" data-cat-name="'+i+'" value="'+esc(c)+'" maxlength="50" aria-label="'+esc(c)+' 이름"><button class="quiet" data-rename="'+i+'">수정</button><button class="quiet" data-remove-cat="'+i+'">삭제</button></div>').join('')}
 function validCat(c,ignore){return c&&c!=='전체'&&c!==UNCATEGORIZED&&!state.categories.some((x,i)=>x===c&&i!==ignore)}
-function addCat(e){e.preventDefault();const value=e.target.elements.category.value.trim();if(!validCat(value)){alert('중복되지 않는 카테고리 이름을 입력해 주세요.');return}if(store({...state,categories:[...state.categories,value]})){e.target.reset();renderCatEditor();render();toast('카테고리가 추가되었습니다.')}}
-function renameCategory(i){const old=state.categories[i],next=$('[data-cat-name="'+i+'"]').value.trim();if(old===next)return;if(!validCat(next,i)){alert('중복되지 않는 카테고리 이름을 입력해 주세요.');return}if(store({categories:state.categories.map((c,j)=>j===i?next:c),terms:state.terms.map(t=>t.cat===old?{...t,cat:next}:t)})){if(category===old)category=next;renderCatEditor();render();toast('수정되었습니다.')}}
+async function addCat(e){e.preventDefault();const value=e.target.elements.category.value.trim();if(!validCat(value)){alert('중복되지 않는 카테고리 이름을 입력해 주세요.');return}if(await store({...state,categories:[...state.categories,value]})){e.target.reset();renderCatEditor();render();toast('카테고리가 추가되었습니다.')}}
+async function renameCategory(i){const old=state.categories[i],next=$('[data-cat-name="'+i+'"]').value.trim();if(old===next)return;if(!validCat(next,i)){alert('중복되지 않는 카테고리 이름을 입력해 주세요.');return}if(await store({categories:state.categories.map((c,j)=>j===i?next:c),terms:state.terms.map(t=>t.cat===old?{...t,cat:next}:t)})){if(category===old)category=next;renderCatEditor();render();toast('수정되었습니다.')}}
 function askDelete(message,action){$('#confirmText').textContent=message;deleteAction=action;$('#confirmDialog').showModal()}
-function deleteTerm(id){const t=state.terms.find(x=>x.id===id);if(!t)return;askDelete('“'+primaryName(t)+'” 용어를 삭제합니다.',()=>{if(store({...state,terms:state.terms.filter(t=>t.id!==id)})){render();toast('삭제되었습니다.')}})}
-function deleteCategory(i){const c=state.categories[i];if(!c)return;askDelete('“'+c+'” 카테고리를 삭제합니다. 용어는 삭제되지 않습니다.',()=>{if(store({categories:state.categories.filter(x=>x!==c),terms:state.terms.map(t=>t.cat===c?{...t,cat:UNCATEGORIZED}:t)})){if(category===c)category='전체';renderCatEditor();render();toast('삭제되었습니다.')}})}
+function deleteTerm(id){const t=state.terms.find(x=>x.id===id);if(!t)return;askDelete('“'+primaryName(t)+'” 용어를 삭제합니다.',async()=>{if(await store({...state,terms:state.terms.filter(t=>t.id!==id)})){render();toast('삭제되었습니다.')}})}
+function deleteCategory(i){const c=state.categories[i];if(!c)return;askDelete('“'+c+'” 카테고리를 삭제합니다. 용어는 삭제되지 않습니다.',async()=>{if(await store({categories:state.categories.filter(x=>x!==c),terms:state.terms.map(t=>t.cat===c?{...t,cat:UNCATEGORIZED}:t)})){if(category===c)category='전체';renderCatEditor();render();toast('삭제되었습니다.')}})}
 $('#add').addEventListener('click',()=>openEditor());
 $('#manage').addEventListener('click',()=>{renderCatEditor();$('#categoryDialog').showModal()});
 $('#search').addEventListener('input',e=>{q=e.target.value;renderList()});
@@ -171,9 +239,11 @@ $('#backupFile').addEventListener('change',async e=>{
  try{
  const next=parseBackup(JSON.parse(await file.text()));
  if(!confirm('현재 용어 및 카테고리를 백업 파일에 있는 '+next.terms.length+'개 용어와 '+next.categories.length+'개 카테고리로 교체하시겠습니까?'))return;
- if(store(next)){q='';category='전체';$('#search').value='';render();toast('백업을 복원했습니다.')}
+ if(await store(next)){q='';category='전체';$('#search').value='';render();toast('백업을 복원했습니다.')}
  }catch(err){alert('백업 복원 실패: '+(err.message||'파일을 확인해 주세요.'))}
 });
+
+init().catch(e=>{$('#authMessage').textContent=e.message||'서버 연결 실패';});
 
 </script>
 </body></html>
